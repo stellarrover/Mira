@@ -1,0 +1,37 @@
+{
+  "name": "@mira.ai/source",
+  "version": "0.0.0",
+  "license": "MIT",
+  "scripts": {
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "test": "vitest",
+    "test:watch": "vitest --watch",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest --coverage",
+    "test:e2e": "vitest --project e2e",
+    "test:unit": "vitest --project unit"
+  },
+  "private": true,
+  "dependencies": {},
+  "devDependencies": {
+    "@biomejs/biome": "2.3.11",
+    "@commitlint/cli": "^20.3.0",
+    "@commitlint/config-conventional": "^20.3.0",
+    "@nx/node": "22.3.3",
+    "@nx/rsbuild": "22.3.3",
+    "@nx/workspace": "22.3.3",
+    "@swc/cli": "^0.7.9",
+    "@swc/core": "^1.15.8",
+    "@swc/plugin-transform-imports": "^12.3.0",
+    "nx": "22.3.3",
+    "taze": "^19.9.2",
+    "vite-tsconfig-paths": "^6.0.3",
+    "vitest": "^4.0.16"
+  },
+  "workspaces": [
+    "apps/*"
+  ]
+}

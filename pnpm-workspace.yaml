@@ -1,0 +1,8 @@
+packages:
+  - app/**
+  - packages/**
+  - '!**/test/**'
+
+ignoredBuiltDependencies:
+  - nx
+  - unrs-resolver
