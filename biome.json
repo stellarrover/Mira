@@ -31,7 +31,7 @@
       "style": {
         "noNonNullAssertion": "warn",
         "useConst": "error",
-        "useImportType": "error"
+        "useImportType": "off"
       },
       "suspicious": {
         "noExplicitAny": "warn",
@@ -45,7 +45,10 @@
       "trailingCommas": "es5",
       "semicolons": "asNeeded"
     },
-    "globals": ["console", "process", "Buffer", "__dirname", "__filename"]
+    "globals": ["console", "process", "Buffer", "__dirname", "__filename"],
+    "parser": {
+      "unsafeParameterDecoratorsEnabled": true
+    }
   },
   "json": {
     "formatter": {

@@ -12,7 +12,6 @@
     },
     "deleteOutDir": true,
     "typeCheck": true,
-    "plugins": ["@nestjs/swagger/plugin"],
     "assets": [
       {
         "include": "i18n/**/*",
