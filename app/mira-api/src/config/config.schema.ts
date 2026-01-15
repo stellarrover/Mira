@@ -23,6 +23,17 @@ export const configSchema = {
   GRAPHQL_SANDBOX_ENABLED: {
     type: 'boolean',
     default: false,
+    description: '是否启用开发环境的 Apollo Sandbox（仅在非生产环境生效）',
+  },
+  GRAPHQL_LANDING_PAGE_ENABLED: {
+    type: 'boolean',
+    default: false,
+    description: '是否启用生产环境的 Apollo Explorer 着陆页（仅在生产环境生效）',
+  },
+  APOLLO_GRAPH_REF: {
+    type: 'string',
+    default: undefined,
+    description: 'Apollo Graph Ref（格式：graph-id@variant），用于生产环境 Explorer',
   },
   GRAPHQL_INTROSPECTION: {
     type: 'boolean',

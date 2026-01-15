@@ -1,7 +1,9 @@
 import { Module } from '@nestjs/common'
-import { ConfigModule as NestConfigModule } from '@nestjs/config'
-import { AppConfigService } from './config.service.ts'
+import { ConfigModule } from '@nestjs/config'
+import { ApiConfigService } from './services/api.config.service.ts'
 import { GqlConfigService } from './services/gql.config.service.ts'
+import { I18nConfigService } from './services/i18n.config.service.ts'
+import { ThrottlerConfigService } from './services/throttler.config.service.ts'
 
 /**
  * 配置模块
@@ -17,7 +19,7 @@ import { GqlConfigService } from './services/gql.config.service.ts'
  */
 @Module({
   imports: [
-    NestConfigModule.forRoot({
+    ConfigModule.forRoot({
       // 是否缓存配置（生产环境推荐开启）
       cache: true,
       // 是否全局可用（推荐开启，这样所有模块都可以直接注入 ConfigService）
@@ -35,12 +37,7 @@ import { GqlConfigService } from './services/gql.config.service.ts'
       expandVariables: true,
     }),
   ],
-  providers: [
-    AppConfigService,
-    // 提供 GraphQL 配置服务
-    // 注意：不需要额外的 token，直接导出 GraphQLConfigService 类即可
-    GqlConfigService,
-  ],
-  exports: [AppConfigService, GqlConfigService],
+  providers: [ApiConfigService, GqlConfigService, I18nConfigService, ThrottlerConfigService],
+  exports: [ApiConfigService, GqlConfigService, I18nConfigService, ThrottlerConfigService],
 })
 export class AppConfigModule {}
